@@ -9,14 +9,14 @@ icon:
 
 Find quick answers to common questions about **COD King**, its features, configuration, messaging integrations, and Cash on Delivery workflows.
 
-If you are looking for general information about COD King, pricing, plans, or product capabilities, you can also visit the [official COD King FAQ](https://codking.tech/faq).
+For plans and prices, see [Plans and pricing](/plans-and-pricing). For general information about COD King, you can also visit the [official COD King FAQ](https://codking.tech/faq).
 
 <CardGroup cols={3}>
   <Card title="Getting Started" icon="rocket" href="#general">
     Learn about COD King, Shopify setup, and getting started.
   </Card>
 
-  <Card title="COD & Payments" icon="money-bill-transfer" href="#cod-and-payments">
+  <Card title={"COD & Payments"} icon="money-bill-transfer" href="#cod-and-payments">
     Find answers about COD fees, partial payments, prepaid discounts, and COD conversion.
   </Card>
 
@@ -304,6 +304,371 @@ COD King supports multiple Local SMS Operators for regional SMS delivery.
 
 > **More providers:** New Local SMS Gateway providers will be added to the documentation as integrations become available.
 
+## Setup and store access
+
+<AccordionGroup>
+  <Accordion title="How do I set up COD King?">
+    Tell us which feature you want (OTP verification, partial payment, COD fee, prepaid discount or WhatsApp notifications) and we will set it up with you on Google Meet or a call. You can also start with the guides in these docs and our YouTube videos.
+  </Accordion>
+
+  <Accordion title="How do I give the support team access to my store?">
+    We send a collaborator request named Notifik Technologies_COD KING, by email from Shopify Notification.
+
+    1. In Shopify admin, go to Settings → Users.
+    2. Open the request from Notifik Technologies_COD KING and accept it.
+    3. Don't remove any of the requested permissions, and don't assign a role. Missing permissions stop us from fixing the issue.
+    4. Message us once you have accepted. Access can take a few minutes to activate on Shopify's side. If it fails, remove the old request and ask us to send a new one.
+  </Accordion>
+
+  <Accordion title="The app is not working after I installed it. What should I check?">
+    1. In the theme editor, go to App embeds, turn on COD King and click Save.
+    2. Make sure your theme uses Shopify's native Buy Now and Checkout buttons.
+    3. Check that a third-party cart drawer is not blocking the popup.
+    4. Make sure the product is in stock. Shopify won't add an out-of-stock product to the cart, so the popup can't open.
+
+    If you change your theme, ask us to connect COD King to the new theme before you publish it.
+  </Accordion>
+
+  <Accordion title="Does COD King work with the Canvas theme?">
+    No. Canvas does not support app embeds, which COD King needs. Switch to a standard Shopify theme that supports app embeds, such as Horizon, and we'll help you set it up.
+  </Accordion>
+
+  <Accordion title="Can COD King work with my custom Buy Now or Checkout button?">
+    COD King is built for Shopify's native Buy Now and Checkout buttons. Ask your developer to replace the custom button with the native one in your theme code. Theme code changes are outside our support scope, but in some cases we can connect the popup with extra selectors after a check.
+  </Accordion>
+
+  <Accordion title="Does COD King work with my cart drawer?">
+    Some third-party cart drawers block the popup or cover it on mobile. We recommend COD King's own slider cart or the Essential Cart Drawer app, which are compatible. Send us your store link and we'll check.
+  </Accordion>
+
+  <Accordion title="The popup works on desktop but not on mobile.">
+    This is usually a cart drawer or theme layering issue. Grant us collaborator access and we'll fix the popup conditions. Then test again in an incognito window.
+  </Accordion>
+</AccordionGroup>
+
+## Billing
+
+<AccordionGroup>
+  <Accordion title="Why was I charged more than my plan price?">
+    Your Shopify bill can include SMS and WhatsApp charges on top of the subscription. Stores on older plans may also see partial payment transaction fees; the current plans have none. See the full breakdown in the Billing section of the app. Message logs and usage are under Analytics. Any other lines on the invoice are Shopify's own charges.
+  </Accordion>
+
+  <Accordion title="Where does the money from partial and prepaid payments go?">
+    Straight to your own payment gateway and bank account, like any prepaid Shopify order. COD King never holds your money and never asks for your bank details. The balance collected on delivery is settled by your courier partner.
+  </Accordion>
+</AccordionGroup>
+
+## Partial payment
+
+<AccordionGroup>
+  <Accordion title="How do I set up partial payment?">
+    Go to COD King → Partial Payment & COD and click Add a Payment Rule. Choose Percentage or Fixed under Amount Type, enter the amount and save. You can't change the amount type of an existing rule; delete it and create a new one. Customers see the options in the popup after clicking Shopify's native Buy Now or Checkout button.
+  </Accordion>
+
+  <Accordion title="Can I show partial payment only for some products, variants, cart values or locations?">
+    Yes, inside each rule:
+
+    - Products or variants: use the Product-Based Filter to exclude them. Exclude them only from partial payment rules, not from Full Payment or Prepaid rules.
+    - Cart value: set a minimum and maximum cart value. Make sure the ranges of your rules don't overlap.
+    - Location: add PIN code ranges under ZIP Codes Included, separated by commas with no spaces.
+
+    Custom rules like these need the Pro plan.
+  </Accordion>
+
+  <Accordion title='Does partial payment work with the "Buy with COD" button?'>
+    No. The "Buy with COD" button belongs to the COD Form, where customers pay nothing upfront. Partial payment appears in the popup that opens from Shopify's native Buy Now or Checkout button.
+  </Accordion>
+
+  <Accordion title="My partial payment order shows as prepaid, or the balance is missing.">
+    Shopify first creates the checkout for the advance amount. COD King then updates the order with the full total, amount paid and balance due, which takes about a minute. If the order still shows only the advance after a few minutes, send us the order number and we'll fix it.
+  </Accordion>
+
+  <Accordion title="My courier (Delhivery, Shiprocket, Unicommerce) treats partial orders as fully prepaid.">
+    If Shopify shows the correct total, paid amount and balance, COD King is working correctly. Ask your courier to subscribe to Shopify order updates for partially paid orders, so the balance is collected on delivery. Couriers have fixed this for other merchants once asked.
+  </Accordion>
+
+  <Accordion title="A partial payment order came back as RTO. How do I close it?">
+    COD King doesn't receive RTO updates from couriers. Cancel the order manually in Shopify admin and restock as usual.
+  </Accordion>
+
+  <Accordion title='Why is there a "Partial Payment" product in my store?'>
+    COD King creates a hidden helper product to process partial payments through Shopify's checkout. Don't delete the latest one, because partial payment stops without it. It shouldn't be visible on your storefront; if it is, send us a screenshot. A ₹0 "Removed" line on orders is part of the same process and is normal.
+  </Accordion>
+
+  <Accordion title="How do I charge shipping or a COD fee on partial payment orders?">
+    Shopify collects shipping at checkout, so on partial orders any shipping charge is paid upfront with the advance. It can't be added to the balance due on delivery. To set it up, create a shipping rate in Shopify (Settings → Shipping and delivery → General profile), then enter that rate's keyword under Partial Payment & COD → Advanced Settings → Shipping Rate Keyword. Don't type the shipping charge into the rule itself.
+  </Accordion>
+
+  <Accordion title="Free shipping doesn't apply to partial payment orders.">
+    Shopify checks free-shipping thresholds against the checkout value, which is the advance or discounted amount. We can set a rule that gives partial payment orders free shipping. Ask support to set it up.
+  </Accordion>
+
+  <Accordion title="Why does the checkout show only the advance and not the full order total?">
+    On partial orders, Shopify's checkout total is the amount being paid now. The full order value and the balance due are shown in the popup subheading, the order description and the confirmation message.
+  </Accordion>
+
+  <Accordion title="Do discount codes work with partial payment?">
+    Yes. Ask us to turn on the discount field in the popup, and customers enter codes there. Codes typed on Shopify's checkout page aren't supported for partial orders. To combine a code with the prepaid discount, create it in Shopify as "Amount off products" and allow combinations with other discounts.
+  </Accordion>
+
+  <Accordion title="How do I turn off partial payment?">
+    Go to COD King → Settings → Partial Payment and delete the rule. Orders you have already received stay as they are; process them as usual.
+  </Accordion>
+
+  <Accordion title="Can I test partial payment without a real charge?">
+    There is no private payment-gateway test mode. To test without touching your live store, duplicate your theme and preview it, or place a real test order and cancel it.
+  </Accordion>
+</AccordionGroup>
+
+## COD rules and restrictions
+
+<AccordionGroup>
+  <Accordion title="How do I turn on Cash on Delivery?">
+    In Shopify, go to Settings → Payments → Manual payment methods, add Cash on Delivery and save. Leave the payment instructions and additional details empty.
+  </Accordion>
+
+  <Accordion title="I want only partial COD, but customers can still place full COD orders.">
+    Full COD comes from Shopify's manual Cash on Delivery method. To offer only partial COD, go to Settings → Payments → Manual payment methods and turn off Cash on Delivery. Partial payment keeps working, because it doesn't use that method.
+  </Accordion>
+
+  <Accordion title="Can I show COD only above or below a certain order value?">
+    Yes. Set the cart value range in your Cash on Delivery rule. Grant collaborator access if you'd like us to set it up.
+  </Accordion>
+
+  <Accordion title="How do I block COD for some states or PIN codes?">
+    Go to COD King → Settings → COD Workflow → Limit COD → Location Rules. Hide or show COD by state, or add PIN codes. Shopify doesn't support blocking by city, so add that city's PIN codes instead. For partial payment rules, use the PIN code restriction inside each rule.
+  </Accordion>
+
+  <Accordion title="Is there a limit on how many PIN codes I can add?">
+    Yes. Shopify allows up to 5,000 characters in total. If your list is long, use the shorter list: add only the PIN codes where COD should show, and the rest are hidden. COD stays hidden until the customer enters a PIN code.
+  </Accordion>
+
+  <Accordion title="Can I block fake customers or high-RTO buyers?">
+    Yes:
+
+    - Limit COD: block COD for specific phone numbers, email addresses and IP addresses under Settings → COD Workflow → Limit COD.
+    - RTO risk: checks the buyer's past order and delivery history and removes full COD for high-risk buyers.
+    - OTP verification and auto-cancel: cancel COD orders that aren't verified within a set time.
+  </Accordion>
+
+  <Accordion title="Can COD be hidden when the customer picks prepaid?">
+    If a customer picks Full Payment in the popup, Shopify's checkout shows only prepaid methods. Hiding payment methods based on the shipping option chosen at checkout is controlled by Shopify. We have set up shipping-based hiding for some stores, so contact support if you need it.
+  </Accordion>
+</AccordionGroup>
+
+## Discounts, coupons and offers
+
+<AccordionGroup>
+  <Accordion title="How do I give a discount on prepaid orders?">
+    Go to COD King → Settings → Checkout Widget → Prepaid Discount. Turn it on, choose the type and value, add a label such as "Prepaid Discount" and save. This needs the Pro plan.
+  </Accordion>
+
+  <Accordion title="Can a prepaid discount end automatically on a set date?">
+    Not yet. Remove the discount from each Full Payment rule manually when the offer ends.
+  </Accordion>
+
+  <Accordion title="Can my coupon code show in the popup?">
+    Yes. An active Shopify discount code can be shown in the popup. Customers on Shopify's checkout page still need to enter codes manually there.
+  </Accordion>
+
+  <Accordion title="Do bundle apps and free gifts work?">
+    External bundle apps aren't compatible with the Buy Now popup. Use Add to Cart and remove the Buy Now button for bundles. You can offer one free gift per order.
+  </Accordion>
+
+  <Accordion title="Can I add a discount code to abandoned cart messages?">
+    Yes. Create the code in Shopify → Discounts, then add it under COD King → Settings → Customer Notifications → Abandoned Cart. Dynamic per-customer codes are supported but create a new code for every message, so a single fixed code is recommended.
+  </Accordion>
+</AccordionGroup>
+
+## Checkout popup and COD Form
+
+<AccordionGroup>
+  <Accordion title="What is the COD Form?">
+    The COD Form adds a separate "Buy with COD" button on the product page. Customers verify their number by OTP and place a COD order in the form, without paying upfront.
+  </Accordion>
+
+  <Accordion title='How do I remove the "Buy with COD" button?'>
+    Go to COD King → Settings → COD Form → Setup and turn off the COD Form on the product page. The rest of COD King keeps working.
+  </Accordion>
+
+  <Accordion title="What can I customize in the popup?">
+    Under Settings → Checkout Widget → UI Customization you can edit the popup text and the top banner colour, and add your logo. Each payment rule's subheading is also editable. The layout, colours, animation and button text such as "Continue" can't be changed. Send us your logo and we can add it for you.
+  </Accordion>
+
+  <Accordion title="Can you change Shopify's checkout page (colours, billing address, layout)?">
+    No. Shopify doesn't let apps customize its checkout page unless the store is on Shopify Plus. COD King can only customize its own popup.
+  </Accordion>
+
+  <Accordion title="Can I stop customers changing the quantity in the order summary?">
+    Not currently.
+  </Accordion>
+
+  <Accordion title="Can customers add GST and company name?">
+    An optional GST field can be enabled in the popup. Because of Shopify limits, an optional company name appears in the order notes, not the address.
+  </Accordion>
+
+  <Accordion title="Why do some orders have emails like no-email-#?">
+    If the email field is optional and a customer skips it, an email is auto-generated. Ask us to make email mandatory in the popup, and customers will have to enter a real address.
+  </Accordion>
+</AccordionGroup>
+
+## More OTP questions
+
+<AccordionGroup>
+  <Accordion title="Should I use pre-order or post-order OTP?">
+    We recommend post-order OTP with auto-cancel. It doesn't drop real conversions, applies to COD orders, and lets you ship, cancel manually or auto-cancel unverified orders. Pre-order OTP on the cart page can lower conversions.
+  </Accordion>
+
+  <Accordion title="Can OTP apply only to COD orders?">
+    With the smart checkout popup, OTP can't be limited to the COD option. For COD-only OTP, enable the COD Form, which gives a separate "Buy with COD" button with OTP.
+  </Accordion>
+
+  <Accordion title="Does OTP work outside India?">
+    Yes. Go to Settings → OTP Verification → Pre-order OTP and select the country codes you need. You can set a default country. The popup is shown based on the customer's IP address. Only SMS usage is charged.
+  </Accordion>
+
+  <Accordion title="How do I know a customer verified their order?">
+    Verified orders get a "COD Verified" tag in your Shopify orders. Cancelled ones get "COD Cancelled".
+  </Accordion>
+
+  <Accordion title="Can unverified orders be cancelled automatically?">
+    Yes. We can enable auto-cancel for COD orders that aren't verified within a set time, for example 5 minutes.
+  </Accordion>
+
+  <Accordion title="Can I send OTP from my own sender ID or SMS provider?">
+    Yes, on the Enterprise plan. Go to Settings → Notifications → Local SMS Gateway, select your provider (for example, Movider) and enter its API key, token and sender ID. Your provider supplies these and bills you directly; COD King charges only the subscription.
+  </Accordion>
+
+  <Accordion title="Do you offer phone OTP login for customer accounts?">
+    No. Shopify no longer lets third-party apps add OTP login to Shopify customer accounts.
+  </Accordion>
+</AccordionGroup>
+
+## WhatsApp notifications
+
+<AccordionGroup>
+  <Accordion title="My WhatsApp messages aren't being delivered.">
+    The most common cause is a missing payment method on Meta. In Meta Business Suite, go to Settings → WhatsApp Accounts, select the connected number, open Payment Settings and add a card. Meta can take 24 to 48 hours to activate it. If it still fails, try another card or contact Meta Support.
+  </Accordion>
+
+  <Accordion title="What do I need to connect my own WhatsApp number?">
+    - The Enterprise plan.
+    - A WhatsApp Business number and a verified Meta Business account.
+    - The number removed from any other provider (such as Interakt or Wati) under Meta Business Settings → WhatsApp Accounts → Partners.
+
+    We then guide you through the setup on a call.
+  </Accordion>
+
+  <Accordion title="My test message isn't arriving.">
+    New WhatsApp access needs approval from our team. Message us and we'll approve it, then send the test again.
+  </Accordion>
+
+  <Accordion title="How do I set up abandoned cart messages?">
+    Go to COD King → Settings → Notifications → Customer Notifications, enable Abandoned Cart and set a reminder time. With your own number, bind a template under Branded WhatsApp → Notifications → Abandoned Checkout. To see what was sent and recovered, go to Analytics → Message Logs and filter by Shopify Abandoned Checkout. Customers who ordered aren't messaged again for 24 hours.
+  </Accordion>
+
+  <Accordion title="Where can I see customer replies?">
+    Replies appear in the COD King inbox once your own number is connected and notifications are going out from it.
+  </Accordion>
+
+  <Accordion title="How do I hide the Cancel button in WhatsApp COD verification?">
+    Go to COD King → Settings → COD Verification via WhatsApp and turn off "Show Cancel Button".
+  </Accordion>
+
+  <Accordion title="Can I change the message text or language?">
+    Custom templates and other languages need the Enterprise plan and your own WhatsApp number. Create the template under Branded WhatsApp → Templates; Meta approves it, usually within hours. Messages can't change based on product size.
+  </Accordion>
+
+  <Accordion title="My store name in messages is still the old one.">
+    Tell us the new name and we'll update it.
+  </Accordion>
+
+  <Accordion title='My WhatsApp campaign is stuck on "preparing".'>
+    Meta processes campaigns and can take up to 24 hours. If it fails, Meta may have restricted it; create a new campaign and try again.
+  </Accordion>
+</AccordionGroup>
+
+## Meta Pixel tracking
+
+<AccordionGroup>
+  <Accordion title="Meta records only the advance on partial payment orders.">
+    Connect your Meta Pixel in COD King so we can send the full order value:
+
+    1. In Meta Events Manager, copy your Pixel ID.
+    2. Open Settings, scroll down and click Generate Access Token.
+    3. In COD King, go to Settings → Integrations → Meta and enter the Pixel ID and access token.
+    4. Save, then check your next orders. COD King sends server-side events only.
+  </Accordion>
+
+  <Accordion title="Meta shows duplicate purchases.">
+    Shopify's Facebook & Instagram app also sends Purchase events. Turn off data sharing or conversion tracking in that app, or turn off COD King's Meta events, so only one source reports purchases.
+  </Accordion>
+</AccordionGroup>
+
+## Integrations
+
+<AccordionGroup>
+  <Accordion title="Which payment gateways can I use?">
+    Any gateway Shopify supports. COD King uses Shopify's native checkout.
+  </Accordion>
+
+  <Accordion title="Does COD King support Snapmint?">
+    Not currently.
+  </Accordion>
+
+  <Accordion title="Can COD King manage customer accounts, KYC or store credit?">
+    No. COD King focuses on checkout and COD tools.
+  </Accordion>
+
+  <Accordion title="Do you have a referral program?">
+    Yes. Sign up on the referral page. If bank verification for payouts fails, try another account and contact support.
+  </Accordion>
+</AccordionGroup>
+
+## Other questions
+
+<AccordionGroup>
+  <Accordion title="When do I receive the money for a delivered COD order?">
+    Your delivery partner collects the cash and pays you. COD King has no integration with couriers, so settlement is between you and your courier.
+  </Accordion>
+
+  <Accordion title={"Shopify's order status page says \"We'll prepare these items once your payment is received\" on partial orders. Can you change it?"}>
+    No. That page belongs to Shopify, and apps can't edit it. Contact Shopify Support.
+  </Accordion>
+
+  <Accordion title="Will changing my store domain break checkout?">
+    No. COD King connects through your Shopify store, not your custom domain.
+  </Accordion>
+
+  <Accordion title="Abandoned cart links use my old myshopify.com domain.">
+    The link comes directly from Shopify's abandoned checkout URL. Tell us whether it's for SMS or WhatsApp, and we'll look for a workaround.
+  </Accordion>
+
+  <Accordion title="Razorpay asks me to whitelist COD King's server IP.">
+    This isn't related to COD King. Contact Razorpay Support, who can help with their setup.
+  </Accordion>
+
+  <Accordion title="Can I add extra mandatory address fields or a minimum character limit?">
+    No. Shopify provides only its standard address fields, and apps can't add rules to them.
+  </Accordion>
+
+  <Accordion title="Can I go back to the old checkout design?">
+    No. The previous version can't be restored. If you think the new design is hurting sales, share your order data with us and we'll review it.
+  </Accordion>
+
+  <Accordion title="My messages stopped and other Meta apps are down too.">
+    Meta may be having an outage. Messages resume once Meta restores service; nothing needs changing in COD King.
+  </Accordion>
+
+  <Accordion title={"An order has a \"Cancelled\" tag I didn't expect."}>
+    COD King only adds a cancel tag when the customer cancels. Other installed apps (for example, other COD or OTP apps) can add their own tags. Check which app added it, and avoid running two OTP or COD verification apps together.
+  </Accordion>
+
+  <Accordion title="I'm closing my Shopify store. What do I need to cancel?">
+    If you're on the Free plan, there's no subscription. Just uninstall the app.
+  </Accordion>
+</AccordionGroup>
+
 ## Troubleshooting
 
 <AccordionGroup>
@@ -353,15 +718,23 @@ COD King supports multiple Local SMS Operators for regional SMS delivery.
 
 <AccordionGroup>
   <Accordion title="Where can I find COD King pricing and plan information?">
-    For current pricing, plans, billing information, and general product questions, visit the [official COD King FAQ](https://codking.tech/faq).
+    COD King has four plans: Free, Pro, Enterprise and Enterprise Plus. See [Plans and pricing](/plans-and-pricing) for prices in India and other countries, yearly billing, order limits and what each plan includes.
+
+    Your current plan and price are always shown in **COD King → Plans**.
   </Accordion>
 
-  <Accordion title="Are SMS provider charges included with COD King?">
-    Messaging charges depend on the SMS or WhatsApp provider you configure.
+  <Accordion title="Is there a free trial?">
+    There is no trial on paid plans. The Free plan is free forever, so you can use it to try COD King and upgrade when you need more orders or paid features.
+  </Accordion>
 
-    If you connect your own Local SMS Operator, the provider may charge you directly according to its pricing and account terms.
+  <Accordion title="Are there transaction fees?">
+    No. None of the current plans charges a transaction fee, including on partial payment orders.
+  </Accordion>
 
-    Your COD King subscription and third-party messaging charges are separate.
+  <Accordion title="Are SMS and WhatsApp charges included in my plan?">
+    No. SMS and WhatsApp messages are optional and charged separately from your plan. They are paid from your COD King credits, which you top up in the app. See [SMS and WhatsApp messages](/plans-and-pricing#sms-and-whatsapp-messages).
+
+    If you connect your own Local SMS Operator, that provider charges you directly according to its own pricing and account terms.
   </Accordion>
 </AccordionGroup>
 
@@ -394,8 +767,12 @@ COD King supports multiple Local SMS Operators for regional SMS delivery.
     Find solutions to common configuration and integration issues.
   </Card>
 
+  <Card title="Plans and pricing" icon="tags" href="/plans-and-pricing">
+    Compare plans, prices and order limits.
+  </Card>
+
   <Card title="COD King FAQ" icon="circle-question" href="https://codking.tech/faq">
-    Visit the official FAQ for general product and billing questions.
+    Visit the official FAQ for general product questions.
   </Card>
 
   <Card title="Contact Support" icon="headset" href="https://codking.tech/contact">
